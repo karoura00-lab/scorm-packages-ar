@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حزم SCORM 1.2: موديولات تدريب عربي</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --ink:#1b2430; --muted:#5b6675;
+    --line:#e3e7ec; --accent:#0f766e; --accent-soft:#ccfbf1; --gold:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Dubai",Arial,sans-serif;
+    line-height:1.85;font-size:17px}
+  .wrap{max-width:940px;margin:0 auto;padding:0 18px}
+  header{background:linear-gradient(135deg,#0f172a,#134e4a);color:#fff;padding:44px 0 40px}
+  header h1{margin:0 0 10px;font-size:1.9rem;line-height:1.4}
+  header p{margin:0;color:#cbd5e1;font-size:1rem}
+  .tag{display:inline-block;background:#fbbf24;color:#1b2430;font-weight:700;
+    font-size:.78rem;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+  main{padding:30px 0 70px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 24px;margin-bottom:18px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  h2{margin:0 0 14px;font-size:1.25rem;color:#0f172a}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;
+    width:30px;height:30px;border-radius:9px;background:var(--accent-soft);
+    color:var(--accent);font-size:.95rem;margin-inline-end:10px}
+  p{margin:0 0 10px}
+  ul,ol{margin:0;padding-inline-start:22px}
+  li{margin-bottom:7px}
+  code{background:#f1f5f9;color:#0f172a;padding:1px 6px;border-radius:5px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;direction:ltr;
+    display:inline-block}
+  .files{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .file{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fafbfc}
+  .file b{display:block;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:.86rem;color:var(--accent);margin-bottom:3px}
+  .file span{color:var(--muted);font-size:.92rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff;
+    display:flex;flex-direction:column;gap:8px}
+  .card h3{margin:0;font-size:1.05rem}
+  .card p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.8rem}
+  .chip{background:#f1f5f9;color:#334155;border-radius:999px;padding:2px 10px}
+  .chip.max{background:#fef3c7;color:var(--gold)}
+  a.dl{display:inline-block;text-align:center;background:var(--accent);color:#fff;
+    text-decoration:none;font-weight:700;padding:9px 16px;border-radius:10px;font-size:.92rem}
+  a.dl:hover{background:#0b5d56}
+  .note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 16px;
+    color:#78350f;font-size:.94rem}
+  .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:6px}
+  .flow div{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.92rem}
+  .flow b{color:var(--accent)}
+  footer{color:var(--muted);font-size:.88rem;text-align:center;padding:0 0 40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="tag">SCORM 1.2</span>
+    <h1>حزم تدريب عربي جاهزة للرفع على Moodle</h1>
+    <p>عشرة موديولات تفاعلية، كل واحد في ملف <code>.zip</code> مستقل، بواجهة عربية من اليمين للشمال،
+       ودرجة بتتسجّل في سجل الدرجات.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="n">١</span>إيه اللي جوه الحزمة</h2>
+    <div class="files">
+      <div class="file"><b>imsmanifest.xml</b><span>بيان الحزمة: نظام SCORM 1.2، وعنوان الموديول، ودرجة النجاح.</span></div>
+      <div class="file"><b>index.html</b><span>الموديول نفسه: صفحة واحدة، كل حاجة جواها.</span></div>
+      <div class="file"><b>scorm/scorm12.js</b><span>الملف اللي بيكلّم الـ LMS ويبعتله الدرجة والحالة.</span></div>
+    </div>
+    <p style="margin-top:12px;color:var(--muted);font-size:.93rem">
+      مفيش أي طلب على الإنترنت من جوه الحزمة، ومفيش خطوط أو مكتبات خارجية. الحزمة بتشتغل حتى لو النت قطع.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">٢</span>خطوات الاستيراد في Moodle</h2>
+    <ol>
+      <li>ادخل على الكورس، وفعّل <b>«تشغيل التعديل»</b> (Turn editing on).</li>
+      <li>اضغط <b>«إضافة نشاط أو مورد»</b> (Add an activity or resource) واختار <b>«حزمة SCORM»</b>.</li>
+      <li>اكتب اسم النشاط اللي الطالب هيشوفه، زي «السلامة في المكتب».</li>
+      <li>في قسم <b>«حزمة»</b>، اضغط <b>«اختيار ملف»</b> وارفع ملف الـ <code>.zip</code> اللي حمّلته من تحت.</li>
+      <li>سيب <b>«نوع الحزمة»</b> على <b>«تلقائي»</b>؛ Moodle بيقرأ SCORM 1.2 من المانيفست لوحده.</li>
+      <li>خلّي <b>«درجة النجاح»</b> = <b>٧٠</b>. ده نفس الرقم المكتوب في الحزمة، وبيخلّي الحالة تتحول لـ «ناجح» عند ٧٠٪.</li>
+      <li><b>«عدد المحاولات»</b>: حدّد اللي يناسبك (محاولة واحدة أو أكتر).</li>
+      <li><b>«طريقة العرض»</b>: نافذة جديدة، أو داخل الصفحة، أو الشاشة كاملة.</li>
+      <li>اضغط <b>«حفظ والعودة للكورس»</b>. لو Moodle طلب منك تحديث الحزمة بعد الحفظ، اضغط <b>«تحديث»</b>.</li>
+    </ol>
+    <p style="margin-top:12px;color:var(--muted);font-size:.93rem">
+      على مستوى المدير: <code>Site administration → Plugins → Activity modules → SCORM package</code>
+      فيه الإعدادات الافتراضية لعرض الحزم وطريقة التقويم.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">٣</span>الطالب بيشوف إيه</h2>
+    <ul>
+      <li>بيفتح النشاط من الكورس، فيلاقي الموديول بيبدأ من أول خطوة، بمحتوى عربي واتجاه RTL.</li>
+      <li>بيتفاعل مع التمرين (يختار، يرتّب، يصنّف، أو يمشي في سيناريو قرارات).</li>
+      <li>في آخر الموديول بيشوف نتيجته بنفسه، ومعاها سبب الإجابة الصح.</li>
+      <li>لو قفل في النص، لما يرجع تاني بيكمّل من نفس النقطة اللي وقف عندها.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">٤</span>النتيجة بتروح فين</h2>
+    <p>Moodle بيعمل بند تقييم في <b>سجل الدرجات</b> (Gradebook) بنفس اسم النشاط، وبيتغذّى تلقائيًا من الحزمة:</p>
+    <div class="flow">
+      <div><b>الدرجة</b><br>بتتسجل من درجة الموديول، من أقصى درجة الحزمة (مكتوبة على كارت كل موديول تحت).</div>
+      <div><b>الحالة</b><br><b>ناجح</b> عند ٧٠٪ أو أكتر، <b>راسب</b> لو أقل، <b>غير مكتمل</b> لو ما خلّصش.</div>
+      <div><b>الإتمام</b><br>تقدر تربط «إتمام النشاط» بالدرجة أو بالحالة، فيظهر للطالب علامة إنه خلّص.</div>
+      <div><b>مكان التقدم</b><br>الحزمة بتحفظ موضع الطالب، فالمحاولة الجديدة بتبدأ من آخر نقطة.</div>
+    </div>
+    <p class="note" style="margin-top:14px">
+      لو ظهرت الدرجة صفر بعد أول دخول، ده طبيعي: الحزمة مش بتبعت درجة قبل ما الطالب يبدأ يحل.
+      سجّل دخولك كمدرّس من <b>سجل الدرجات</b> بعد ما تحل الموديول مرة، وهتلاقي الرقم اتحرك.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">٥</span>تجربة الحزمة من غير LMS</h2>
+    <p>لو عايز تعرض الموديول لحد من غير ما ترفعه على Moodle: فك ضغط الـ <code>.zip</code> وافتح
+       <code>index.html</code> بالدبل كليك. الموديول بيشتغل عادي، وكل التمارين شغالة، والفرق الوحيد إن مفيش درجة بتتسجل.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">٦</span>تحميل الحزم</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>السلامة في المكتب</h3>
+        <p>لعبة تفاعلية: اكتشف مخاطر السلامة الخمسة في مشهد مكتب.</p>
+        <div class="meta">
+          <span class="chip max">أقصى درجة: 50</span>
+          <span class="chip">SCORM 1.2</span>
+          <span class="chip">10 ك.ب</span>
+        </div>
+        <a class="dl" href="office-safety-ar-scorm12.zip" download>تحميل الحزمة</a>
+      </div>
+      <div class="card">
+        <h3>التصرف وقت الحريق</h3>
+        <p>سيناريو قرارات متسلسل للتصرف الصحيح وقت الحريق.</p>
+        <div class="meta">
+          <span class="chip max">أقصى درجة: 40</span>
+          <span class="chip">SCORM 1.2</span>
+          <span class="chip">10 ك.ب</span>
+        </div>
+        <a class="dl" href="fire-response-ar-scorm12.zip" download>تحميل الحزمة</a>
+      </div>
+      <div class="card">
+        <h3>التعرّف على رسائل التصيّد</h3>
+        <p>صندوق بريد فيه ست رسائل: صنّف كل واحدة تصيّد أو سليمة.</p>
+        <div class="meta">
+          <span class="chip max">أقصى درجة: 6</span>
+          <span class="chip">SCORM 1.2</span>
+          <span class="chip">11 ك.ب</span>
+        </div>
+        <a class="dl" href="phishing-awareness-ar-scorm12.zip" download>تحميل الحزمة</a>
+      </div>
+      <div class="card">
+        <h3>أساسيات الإسعافات الأولية</h3>
+        <p>رتّب خطوات التعامل مع إصابة نزيف بالترتيب الصحيح.</p>
+        <div class="meta">
+          <span class="chip max">أقصى درجة: 7</span>
+          <span class="chip">SCORM 1.2</span>
+          <span class="chip">9 ك.ب</span>
+        </div>
+        <a class="dl" href="first-aid-basics-ar-scorm12.zip" download>تحميل الحزمة</a>
+      </div>
+      <div class="card">
+        <h3>سلامة الغذاء</h3>
+        <p>صنّف ثمانية مواقف في المطبخ: آمن أو خطر.</p>
+        <div class="meta">
+          <span class="chip max">أقصى درجة: 8</span>
+          <span class="chip">SCORM 1.2</span>
+          <span class="chip">9 ك.ب</span>
+        </div>
+        <a class="dl" href="food-safety-ar-scorm12.zip" download>تحميل الحزمة</a>
+      </div>
+      <div class="card">
+        <h3>خدمة العملاء</h3>
+        <p>أربع محادثات مع عميل غاضب: اختر الرد اللي يحل المشكلة.</p>
+        <div class="meta">
+          <span class="chip max">أقصى درجة: 100</span>
+          <span class="chip">SCORM 1.2</span>
+          <span class="chip">9 ك.ب</span>
+        </div>
+        <a class="dl" href="customer-service-ar-scorm12.zip" download>تحميل الحزمة</a>
+      </div>
+      <div class="card">
+        <h3>التهيئة للموظف الجديد</h3>
+        <p>قائمة مهام الأسبوع الأول، وبعدها اختبار من ستة أسئلة.</p>
+        <div class="meta">
+          <span class="chip max">أقصى درجة: 6</span>
+          <span class="chip">SCORM 1.2</span>
+          <span class="chip">9 ك.ب</span>
+        </div>
+        <a class="dl" href="onboarding-ar-scorm12.zip" download>تحميل الحزمة</a>
+      </div>
+      <div class="card">
+        <h3>إدارة الوقت والأولويات</h3>
+        <p>وزّع اثنتي عشرة مهمة على مربع الأهمية والإلحاح.</p>
+        <div class="meta">
+          <span class="chip max">أقصى درجة: 12</span>
+          <span class="chip">SCORM 1.2</span>
+          <span class="chip">9 ك.ب</span>
+        </div>
+        <a class="dl" href="time-management-ar-scorm12.zip" download>تحميل الحزمة</a>
+      </div>
+      <div class="card">
+        <h3>حماية بيانات العملاء</h3>
+        <p>طابق كل نوع بيانات مع قاعدة التعامل الصح.</p>
+        <div class="meta">
+          <span class="chip max">أقصى درجة: 8</span>
+          <span class="chip">SCORM 1.2</span>
+          <span class="chip">9 ك.ب</span>
+        </div>
+        <a class="dl" href="data-privacy-ar-scorm12.zip" download>تحميل الحزمة</a>
+      </div>
+      <div class="card">
+        <h3>التحرّش في بيئة العمل</h3>
+        <p>سبع حالات واقعية: صنّف السلوك ومسار الإبلاغ.</p>
+        <div class="meta">
+          <span class="chip max">أقصى درجة: 7</span>
+          <span class="chip">SCORM 1.2</span>
+          <span class="chip">10 ك.ب</span>
+        </div>
+        <a class="dl" href="workplace-harassment-ar-scorm12.zip" download>تحميل الحزمة</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  عشر حزم SCORM 1.2، كل حزمة ملف مستقل جاهز للرفع.
+</footer>
+</body>
+</html>
